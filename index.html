@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4EBDD">
+  <title>CHROMA — Color with a Point of View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Outfit:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="CHROMA home"><span class="brand-mark">c</span><span>CHROMA<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#palette" class="nav-link">Palette Studio</a>
+      <a href="#gradient" class="nav-link">Gradient Studio</a>
+      <a href="#explorer" class="nav-link">Color Explorer</a>
+      <a href="#preview" class="nav-link">Live Preview</a>
+      <a href="#typography" class="nav-link">Typography</a>
+      <a href="#contrast" class="nav-link">Contrast</a>
+      <a href="#collections" class="nav-link">Collections</a>
+    </nav>
+    <button class="btn btn-small btn-primary header-cta" id="headerCreate">Create Palette <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE CREATIVE COLOR WORKSPACE</p>
+        <h1>Color with a<br><em>Point of View.</em></h1>
+        <p class="hero-lede">Discover, experiment, refine, and create colors that bring your ideas to life.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explorer">Explore colors <span>↗</span></a>
+          <button class="btn btn-outline" id="heroCreate">Start a palette <span>＋</span></button>
+        </div>
+        <div class="hero-note"><span class="note-star">✳</span><span>A thoughtful space for curious color minds.</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Abstract color composition">
+        <div class="art-caption">A STUDY IN HARMONY <span>№ 001</span></div>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-block art-a"></div><div class="art-block art-b"></div><div class="art-block art-c"></div>
+        <div class="art-disc"></div><div class="art-slice"></div>
+        <div class="art-bottom"><span>COLLECT</span><span>COMPOSE</span><span>CREATE</span></div>
+      </div>
+      <div class="featured-wrap reveal">
+        <div class="section-kicker"><span>01 / A STARTING POINT</span><span>SELECT A COLOR TO EXPLORE</span></div>
+        <div class="featured-colors" id="featuredColors"></div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="palette">
+      <div class="section-heading reveal"><div><p class="eyebrow">02 / BUILD YOUR HARMONY</p><h2>Palette <em>Studio</em></h2></div><p>Find a combination that feels just right. Lock what you love, then let the rest evolve.</p></div>
+      <div class="studio-panel reveal">
+        <div class="studio-toolbar">
+          <div><label class="field-label" for="harmonyMode">COLOR HARMONY</label><select id="harmonyMode"><option value="random">Random — surprise me</option><option value="complementary">Complementary — opposite energy</option><option value="analogous">Analogous — neighboring hues</option><option value="triadic">Triadic — balanced three-way</option><option value="monochromatic">Monochromatic — one hue, many moods</option></select></div>
+          <div class="toolbar-actions"><button class="btn btn-outline btn-small" id="resetPalette">Reset</button><button class="btn btn-primary btn-small" id="generatePalette">↻ Generate palette</button></div>
+        </div>
+        <p class="mode-description" id="modeDescription">A fresh mix of colors chosen to spark a new direction.</p>
+        <div class="palette-swatches" id="paletteSwatches"></div>
+        <div class="palette-footer"><span id="paletteCount">5 COLORS · CLICK TO EDIT</span><div><button class="text-btn" id="addPaletteColor">＋ Add color</button><button class="text-btn" id="savePalette">Save palette ↗</button></div></div>
+      </div>
+      <div class="export-row reveal"><span>TAKE YOUR PALETTE WITH YOU</span><div><button class="text-btn" id="exportPng">Export PNG</button><button class="text-btn" id="exportJson">Export JSON</button><button class="text-btn" id="exportCss">Copy CSS variables</button></div></div>
+    </section>
+
+    <section class="section-shell section-block" id="gradient">
+      <div class="section-heading reveal"><div><p class="eyebrow">03 / BLEND SOMETHING BEAUTIFUL</p><h2>Gradient <em>Studio</em></h2></div><p>Move between colors, find a softer transition, and make a gradient that feels uniquely yours.</p></div>
+      <div class="gradient-layout reveal">
+        <div class="gradient-preview" id="gradientPreview"><span>COLOR IN MOTION</span></div>
+        <div class="gradient-controls">
+          <div class="control-heading"><h3>Your gradient</h3><span class="live-pill">LIVE PREVIEW</span></div>
+          <div class="segmented" id="gradientType"><button class="selected" data-type="linear">Linear</button><button data-type="radial">Radial</button></div>
+          <label class="field-label" for="gradientAngle">ANGLE <output id="angleOutput">115°</output></label><input type="range" id="gradientAngle" min="0" max="360" value="115">
+          <div class="field-label stop-title">COLOR STOPS <button class="text-btn" id="addGradientStop">＋ Add stop</button></div>
+          <div id="gradientStops" class="gradient-stops"></div>
+          <div class="gradient-code"><code id="gradientCode"></code><button class="icon-btn" id="copyGradient" aria-label="Copy gradient CSS">⧉</button></div>
+          <button class="btn btn-primary full-btn" id="saveGradient">Save gradient ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="explorer">
+      <div class="section-heading reveal"><div><p class="eyebrow">04 / FOLLOW THE HUE</p><h2>Color <em>Explorer</em></h2></div><p>One color can become a whole world. Explore its tints, shades, tones, and relationships.</p></div>
+      <div class="explorer-tools reveal"><div class="search-wrap"><span>⌕</span><input id="explorerHex" value="#879486" aria-label="Base color HEX" placeholder="#HEX color"></div><button class="btn btn-outline btn-small" id="explorerEdit">Edit base color</button><button class="btn btn-outline btn-small" id="explorerRandom">Surprise me ↻</button></div>
+      <div class="explorer-group reveal"><div class="mini-heading"><h3>Tints</h3><span>LIGHTER, AIRIER VERSIONS</span></div><div class="shade-grid" id="tintsGrid"></div></div>
+      <div class="explorer-group reveal"><div class="mini-heading"><h3>Shades</h3><span>DEEPER, RICHER VERSIONS</span></div><div class="shade-grid" id="shadesGrid"></div></div>
+      <div class="explorer-group reveal"><div class="mini-heading"><h3>Related colors</h3><span>HARMONIES AROUND YOUR BASE</span></div><div class="related-grid" id="relatedGrid"></div></div>
+    </section>
+
+    <section class="section-shell section-block" id="preview">
+      <div class="section-heading reveal"><div><p class="eyebrow">05 / SEE IT IN CONTEXT</p><h2>Live <em>Preview</em></h2></div><p>Good colors work together in the real world. Try your palette on a small website concept.</p></div>
+      <div class="preview-workspace reveal">
+        <aside class="theme-controls">
+          <div class="control-heading"><h3>Theme controls</h3><button class="text-btn" id="resetTheme">Reset</button></div>
+          <p>Adjust each design role, or apply your current palette to build a complete theme.</p>
+          <button class="btn btn-primary btn-small apply-palette-btn" id="applyPaletteTheme">Apply current palette ↗</button>
+          <div id="themeFields"></div>
+        </aside>
+        <div class="preview-stage">
+          <div class="preview-switcher" role="group" aria-label="Choose preview layout">
+            <button class="selected" data-preview="website" aria-pressed="true">Website</button>
+            <button data-preview="mobile" aria-pressed="false">Mobile App</button>
+            <button data-preview="dashboard" aria-pressed="false">Dashboard</button>
+          </div>
+          <div class="website-mock preview-surface" id="websiteMock" data-preview-surface="website">
+            <div class="mock-nav"><span class="mock-brand">FORMA<span>®</span></span><div>STUDIO&nbsp;&nbsp;&nbsp; JOURNAL&nbsp;&nbsp;&nbsp; ABOUT</div><button>LET'S TALK ↗</button></div>
+            <div class="mock-hero"><div class="mock-eyebrow">DESIGN THAT FEELS LIKE YOU</div><h2>Make room<br>for <em>meaning.</em></h2><p>Thoughtful spaces, considered details, and ideas made tangible.</p><button class="mock-primary">Explore our work ↗</button><span class="mock-index">01 — 04</span></div>
+            <div class="mock-cards"><article><span>01 / STRATEGY</span><h3>Start with a feeling.</h3><p>Every good project begins with a point of view.</p></article><article><span>02 / DESIGN</span><h3>Make it matter.</h3><p>Shape the small details into something memorable.</p></article><article><span>03 / CULTURE</span><h3>Keep it curious.</h3><p>Stay open to the unexpected along the way.</p></article></div>
+            <div class="mock-footer"><span>FORMA® — INDEPENDENT CREATIVE STUDIO</span><span>MADE WITH INTENTION ↗</span></div>
+          </div>
+          <div class="mobile-preview preview-surface" data-preview-surface="mobile" hidden>
+            <div class="phone-frame"><div class="phone-top"><span></span><span>9:41</span><span>•••</span></div><div class="app-topbar"><b>FORMA<span>®</span></b><span>☰</span></div><div class="app-welcome"><small>GOOD MORNING, ALEX</small><h2>Make space<br>for <em>good ideas.</em></h2><p>A calmer way to plan your next creative move.</p><button>Explore workspace ↗</button></div><div class="app-section-title"><b>Your workspace</b><span>VIEW ALL</span></div><div class="app-tile"><i>✳</i><div><b>Color journal</b><small>Collect ideas and inspiration</small></div><span>↗</span></div><div class="app-tile"><i>◒</i><div><b>Saved palettes</b><small>12 colors to come back to</small></div><span>↗</span></div><div class="app-bottom"><span>⌂<small>Home</small></span><span>◈<small>Explore</small></span><span>♡<small>Saved</small></span><span>○<small>Profile</small></span></div></div>
+          </div>
+          <div class="dashboard-preview preview-surface" data-preview-surface="dashboard" hidden>
+            <div class="dash-sidebar"><b>FORMA<span>®</span></b><small>WORKSPACE</small><span class="current">▦ &nbsp; Overview</span><span>◈ &nbsp; Projects</span><span>◷ &nbsp; Activity</span><span>⚙ &nbsp; Settings</span><div class="dash-user"><i>AD</i><span><b>Alex Design</b><small>Studio account</small></span></div></div>
+            <div class="dash-main"><div class="dash-heading"><div><small>MONDAY, 12 OCTOBER</small><h2>Good morning, Alex</h2><p>Here's what's happening in your studio today.</p></div><button>＋ New project</button></div><div class="dash-stats"><article><small>ACTIVE PROJECTS</small><b>08</b><span>↗ 2 this month</span></article><article><small>COMPLETED</small><b>24</b><span>↗ 12% this month</span></article><article><small>HOURS TRACKED</small><b>36.5</b><span>This week</span></article></div><div class="dash-content"><article class="dash-projects"><div class="dash-subhead"><b>Recent projects</b><span>VIEW ALL ↗</span></div><div class="dash-project"><i>01</i><span><b>Brand refresh</b><small>Visual identity · Updated 2h ago</small></span><em>IN PROGRESS</em></div><div class="dash-project"><i>02</i><span><b>Studio website</b><small>Web design · Updated yesterday</small></span><em>IN REVIEW</em></div><div class="dash-project"><i>03</i><span><b>Spring campaign</b><small>Art direction · Updated 3 days ago</small></span><em>COMPLETED</em></div></article><article class="dash-focus"><small>YOUR FOCUS</small><h3>Make room for<br><em>great work.</em></h3><p>A little progress each day adds up to meaningful things.</p><div class="focus-bar"><span></span></div><small>WEEKLY GOAL · 72%</small></article></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="typography">
+      <div class="section-heading reveal"><div><p class="eyebrow">06 / FIND YOUR VOICE</p><h2>Typography <em>Studio</em></h2></div><p>Pair a confident headline with a readable body face. Small choices create a distinct voice.</p></div>
+      <div class="type-workspace reveal">
+        <div class="type-controls">
+          <label class="field-label" for="headingFont">HEADING FONT</label><select id="headingFont"></select>
+          <label class="field-label" for="bodyFont">BODY FONT</label><select id="bodyFont"></select>
+          <label class="field-label" for="fontWeight">HEADING WEIGHT</label><select id="fontWeight"><option value="500">Medium</option><option value="600" selected>Semibold</option><option value="700">Bold</option></select>
+          <label class="field-label" for="fontSize">HEADING SIZE <output id="fontSizeOut">48px</output></label><input type="range" id="fontSize" min="28" max="76" value="48">
+          <label class="field-label" for="lineHeight">LINE HEIGHT <output id="lineHeightOut">1.1</output></label><input type="range" id="lineHeight" min="0.9" max="1.8" step="0.05" value="1.1">
+          <label class="field-label" for="letterSpacing">LETTER SPACING <output id="letterOut">-1px</output></label><input type="range" id="letterSpacing" min="-3" max="5" step=".5" value="-1">
+        </div>
+        <div class="type-specimen" id="typeSpecimen"><span class="specimen-label">YOUR TYPE PAIRING / 01</span><h2>Ideas take<br><em>beautiful shape.</em></h2><p>Great design is not only what you see. It is the feeling that stays with you long after the first impression.</p><a href="#collections">Discover the details ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="contrast">
+      <div class="section-heading reveal"><div><p class="eyebrow">07 / DESIGN FOR EVERYONE</p><h2>Contrast <em>Checker</em></h2></div><p>Make sure your words remain clear. Accessible contrast helps more people enjoy what you create.</p></div>
+      <div class="contrast-workspace reveal">
+        <div class="contrast-controls">
+          <div class="color-input-row"><label for="foregroundColor">FOREGROUND <small>Text color</small></label><input type="color" id="foregroundColor" value="#493A32"><input id="foregroundHex" value="#493A32" aria-label="Foreground HEX"></div>
+          <div class="color-input-row"><label for="backgroundColor">BACKGROUND <small>Color behind text</small></label><input type="color" id="backgroundColor" value="#F4EBDD"><input id="backgroundHex" value="#F4EBDD" aria-label="Background HEX"></div>
+          <div class="contrast-ratio"><span>CONTRAST RATIO</span><strong id="contrastRatio">—</strong><small id="contrastSummary">Calculating…</small></div>
+          <div class="wcag-results" id="wcagResults"></div>
+        </div>
+        <div class="contrast-sample" id="contrastSample"><span>LIVE TEXT PREVIEW</span><h3>Clarity is a<br>beautiful thing.</h3><p>Thoughtful color choices make every word easier to read.</p><button>Sample button</button></div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block collections-section" id="collections">
+      <div class="section-heading reveal"><div><p class="eyebrow">08 / KEEP WHAT INSPIRES YOU</p><h2>My <em>Collections</em></h2></div><p>Your saved colors, palettes, and gradients — all together, ready for the next idea.</p></div>
+      <div class="collection-toolbar reveal"><div class="collection-tabs" id="collectionTabs"><button class="selected" data-filter="all">All work</button><button data-filter="palette">Palettes</button><button data-filter="color">Colors</button><button data-filter="gradient">Gradients</button></div><input id="collectionSearch" placeholder="Search your work…" aria-label="Search collections"></div>
+      <div class="collections-grid" id="collectionsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">c</span><span>CHROMA<span class="brand-dot">.</span></span></a><p>Color is a language.<br><em>Make it say something.</em></p><a href="#home" class="back-top">BACK TO TOP ↑</a></div><div class="footer-bottom"><span>© 2026 CHROMA COLOR STUDIO</span><span>MADE FOR THE CURIOUS.</span></div></footer>
+
+  <div class="modal-backdrop" id="colorModal" aria-hidden="true">
+    <div class="color-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <button class="modal-close" id="closeEditor" aria-label="Close color editor">×</button>
+      <div class="editor-top"><div><p class="eyebrow">COLOR EDITOR / UNIVERSAL TOOL</p><h2 id="editorTitle">Refine your <em>color.</em></h2></div><div class="editor-preview" id="editorPreview"></div></div>
+      <div class="editor-body">
+        <div class="editor-main">
+          <label class="field-label" for="editorHex">HEX VALUE</label><div class="hex-entry"><input id="editorHex" value="#879486"><button class="icon-btn" id="copyEditorHex" aria-label="Copy HEX">⧉</button></div>
+          <div class="rgb-row"><label>R <input id="rgbR" type="number" min="0" max="255"></label><label>G <input id="rgbG" type="number" min="0" max="255"></label><label>B <input id="rgbB" type="number" min="0" max="255"></label></div>
+          <div class="hsl-row"><label>H <input id="hslH" type="number" min="0" max="360"></label><label>S <input id="hslS" type="number" min="0" max="100"></label><label>L <input id="hslL" type="number" min="0" max="100"></label></div>
+          <div class="slider-control"><label for="editHue">HUE <output id="editHueOut"></output></label><input id="editHue" type="range" min="0" max="360"></div>
+          <div class="slider-control"><label for="editSat">SATURATION <output id="editSatOut"></output></label><input id="editSat" type="range" min="0" max="100"></div>
+          <div class="slider-control"><label for="editLight">LIGHTNESS <output id="editLightOut"></output></label><input id="editLight" type="range" min="0" max="100"></div>
+        </div>
+        <div class="editor-side"><span class="field-label">ORIGINAL / EDITED</span><div class="comparison"><div id="originalColor"></div><div id="editedColor"></div></div><div class="comparison-labels"><span>Original</span><span>Edited</span></div><div class="editor-quick"><button class="btn btn-outline btn-small" id="makeLighter">＋ Lighter</button><button class="btn btn-outline btn-small" id="makeDarker">− Darker</button></div><button class="text-btn reset-editor" id="resetEditor">Reset to original</button></div>
+      </div>
+      <div class="editor-actions"><button class="btn btn-outline" id="saveEditorColor">Save color</button><button class="btn btn-outline" id="addEditorPalette">Add to palette</button><button class="btn btn-primary" id="applyEditorPreview">Apply to preview ↗</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
